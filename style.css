@@ -1,0 +1,658 @@
+/* =====================================
+   1. CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #07152f;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =====================================
+   2. FONDO AZUL NOCTURNO
+===================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            #1b3159 0%,
+            #102344 38%,
+            #08172f 72%,
+            #040d20 100%
+        );
+}
+
+.stars,
+.sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.stars {
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 30% 70%, #e8d8a8 98%, transparent),
+        radial-gradient(2px 2px at 55% 15%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 75% 35%, #e8d8a8 98%, transparent),
+        radial-gradient(2px 2px at 90% 80%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 20% 90%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 65% 85%, #fff 98%, transparent);
+
+    background-size: 250px 250px;
+    animation: starsMove 35s linear infinite;
+}
+
+.sparkles {
+    background-image:
+        radial-gradient(2px 2px at 15% 40%, #f4d58b 98%, transparent),
+        radial-gradient(2px 2px at 80% 20%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 45% 65%, #f4d58b 98%, transparent);
+
+    background-size: 190px 190px;
+    opacity: 0.7;
+    animation: sparkle 4s ease-in-out infinite alternate;
+}
+
+.glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+}
+
+.glow-one {
+    background: #5679c0;
+    top: 10%;
+    left: -150px;
+}
+
+.glow-two {
+    background: #d4ae69;
+    bottom: 0;
+    right: -180px;
+}
+
+
+/* =====================================
+   3. PORTADA
+===================================== */
+
+.cover {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 45px 20px;
+    text-align: center;
+    overflow: hidden;
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.cover-content {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+.small-text {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #d6bd84;
+    margin-bottom: 12px;
+    font-weight: 400;
+}
+
+.cover h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 13vw, 105px);
+    font-weight: 400;
+    color: #f5dfae;
+    text-shadow:
+        0 0 15px rgba(235, 202, 139, 0.25),
+        0 0 35px rgba(235, 202, 139, 0.15);
+    line-height: 1.3;
+}
+
+.heart-divider {
+    color: #e7c78d;
+    font-size: 25px;
+    margin: 5px 0 18px;
+}
+
+.cover-message {
+    color: #e3e8f2;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+.cover-subtitle {
+    font-size: 12px;
+    color: #c9b98f;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.moon {
+    position: absolute;
+    top: 45px;
+    right: 12%;
+    font-size: 65px;
+    color: #f1dfb0;
+    text-shadow: 0 0 25px rgba(255, 226, 166, 0.5);
+    transform: rotate(-15deg);
+}
+
+.cover-star {
+    position: absolute;
+    color: #e8cd91;
+    font-size: 22px;
+    animation: sparkle 3s infinite alternate;
+}
+
+.star-one {
+    top: 20%;
+    left: 12%;
+}
+
+.star-two {
+    top: 35%;
+    right: 13%;
+}
+
+.star-three {
+    bottom: 20%;
+    left: 18%;
+}
+
+.star-four {
+    bottom: 30%;
+    right: 15%;
+}
+
+
+/* =====================================
+   4. SOBRE
+===================================== */
+
+.envelope-container {
+    width: 220px;
+    height: 155px;
+    margin: 45px auto 30px;
+    perspective: 1000px;
+    cursor: pointer;
+    outline-offset: 8px;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.4));
+    transition: transform 0.5s ease;
+}
+
+.envelope-container:hover .envelope {
+    transform: translateY(-8px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #183967;
+    border: 1px solid #b89a61;
+    border-radius: 5px;
+}
+
+.envelope-paper {
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    top: 5%;
+    left: 7.5%;
+    background: #f5eddf;
+    color: #183052;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    transition: transform 0.8s ease;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #244878;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 4px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #315586;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+    z-index: 3;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 56%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #e6c98f;
+    font-size: 25px;
+    z-index: 4;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =====================================
+   5. BOTÓN ABRIR CARTA
+===================================== */
+
+.open-button {
+    border: 1px solid #c6a66d;
+    background: linear-gradient(
+        135deg,
+        #d7bd88,
+        #b18c50
+    );
+    color: #101d35;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(211, 177, 111, 0.2);
+    transition: all 0.3s ease;
+}
+
+.open-button span {
+    margin-left: 8px;
+    font-size: 17px;
+}
+
+.open-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(211, 177, 111, 0.4);
+}
+
+.open-button:focus-visible,
+.back-button:focus-visible {
+    outline: 2px solid #f5dfae;
+    outline-offset: 5px;
+}
+
+.date {
+    margin-top: 30px;
+    color: #aab9d1;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+
+/* =====================================
+   6. ANIMACIÓN DEL SOBRE
+===================================== */
+
+.envelope-container.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-container.opened .envelope-paper {
+    transform: translateY(-65px);
+}
+
+
+/* =====================================
+   7. SECCIÓN DE LA CARTA
+===================================== */
+
+.letter-section {
+    min-height: 100vh;
+    width: 100%;
+    padding: 65px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.8s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.letter {
+    width: 100%;
+    max-width: 760px;
+    padding: 55px 65px;
+    position: relative;
+    color: #28344b;
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf8,
+            #f7f1e7
+        );
+    border: 1px solid #d9c8a5;
+    border-radius: 4px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35),
+        inset 0 0 35px rgba(188, 161, 113, 0.08);
+    animation: letterAppear 1.2s ease;
+}
+
+
+/* =====================================
+   8. ENCABEZADO DE LA CARTA
+===================================== */
+
+.letter-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.letter-header p {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #9d8051;
+    text-align: center;
+}
+
+.letter-heart {
+    color: #b69761;
+    font-size: 18px;
+}
+
+.letter h2 {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 8vw, 65px);
+    font-weight: 400;
+    color: #18345a;
+    margin-bottom: 15px;
+}
+
+.letter-line {
+    width: 90px;
+    height: 1px;
+    background: #c4a46c;
+    margin: 0 auto 35px;
+}
+
+
+/* =====================================
+   9. TEXTO DE LA CARTA
+===================================== */
+
+.letter-content {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    line-height: 2;
+    color: #374156;
+    text-align: justify;
+}
+
+.letter-content p {
+    margin-bottom: 23px;
+}
+
+.letter-content .greeting {
+    color: #18345a;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.special-message {
+    text-align: center;
+    color: #18345a;
+    font-size: 19px;
+    font-weight: 600;
+    font-style: italic;
+    padding: 22px 15px;
+    margin: 30px 0 !important;
+    border-top: 1px solid #d9c8a5;
+    border-bottom: 1px solid #d9c8a5;
+}
+
+.final-hug {
+    text-align: center;
+    color: #18345a;
+    font-size: 17px;
+    font-style: italic;
+    margin-top: 35px;
+}
+
+
+/* =====================================
+   10. PIE DE CARTA
+===================================== */
+
+.letter-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #ded2bb;
+}
+
+.letter-footer span {
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    color: #18345a;
+}
+
+.footer-decoration {
+    margin-top: 10px;
+    color: #b69761;
+    font-size: 18px;
+}
+
+
+/* =====================================
+   11. DECORACIONES
+===================================== */
+
+.top-decoration,
+.bottom-decoration {
+    color: #e3c58c;
+    font-size: 28px;
+    text-align: center;
+    margin: 20px;
+}
+
+.bottom-decoration {
+    margin-top: 35px;
+}
+
+.back-button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: 1px solid #c6a66d;
+    border-radius: 25px;
+    color: #f0d8a8;
+    background: transparent;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: #c6a66d;
+    color: #10203c;
+}
+
+
+/* =====================================
+   12. ANIMACIONES
+===================================== */
+
+@keyframes sparkle {
+    from {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-250px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =====================================
+   13. RESPONSIVE - CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    .cover {
+        padding: 35px 18px;
+    }
+
+    .moon {
+        top: 25px;
+        right: 8%;
+        font-size: 48px;
+    }
+
+    .cover-message {
+        font-size: 15px;
+    }
+
+    .envelope-container {
+        width: 190px;
+        height: 135px;
+        margin-top: 35px;
+    }
+
+    .letter-section {
+        padding: 35px 12px;
+    }
+
+    .letter {
+        padding: 35px 22px;
+    }
+
+    .letter-header {
+        gap: 8px;
+    }
+
+    .letter-header p {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .letter-content {
+        font-size: 14px;
+        line-height: 1.9;
+        text-align: left;
+    }
+
+    .letter-content p {
+        margin-bottom: 20px;
+    }
+
+    .special-message {
+        font-size: 17px;
+        padding: 20px 8px;
+    }
+
+    .letter-footer span {
+        font-size: 30px;
+    }
+
+}
+
+
+/* =====================================
+   14. ACCESIBILIDAD
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
